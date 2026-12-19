@@ -19,7 +19,7 @@ Call these from another repository with `uses: forbiddenlink/.github/.github/wor
 
 - `actions/setup-pnpm`: composite action that sets up pnpm and Node (default Node 20) and runs `pnpm install --frozen-lockfile`.
 - `workflow-templates/`: the "Next.js CI + Security" workflow template.
-- `renovate-config.json`: shared Renovate preset (extends `config:best-practices`).
+- `renovate-config.json`: alias of `github>forbiddenlink/renovate-config`, the fleet Renovate preset. Extend that repo directly.
 - `FLEET_TELEMETRY.md`: analytics event contract for products that share one PostHog project.
 - `SECURITY.md` and `PULL_REQUEST_TEMPLATE.md`: default community-health files.
 - `profile/README.md`: profile text. GitHub only renders it for organization accounts, and `forbiddenlink` is a user account, so it does not display; the live profile is the `forbiddenlink/forbiddenlink` repository.
