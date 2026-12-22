@@ -3,7 +3,7 @@ description: 'Standard pnpm + Node.js setup with caching'
 inputs:
   node-version:
     description: 'Node.js version'
-    default: '20'
+    default: '24'
 runs:
   using: 'composite'
   steps:

@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       node-version:
-        default: '20'
+        default: '24'
         type: string
       skip-tests:
         default: false
