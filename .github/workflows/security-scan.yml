@@ -41,8 +41,17 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
-      - name: Install semgrep
-        run: pip install --disable-pip-version-check semgrep==1.185.0
+      # The lock lives next to this workflow; job.workflow_sha is this file's own
+      # commit, so callers get the lock that matches the ref they pinned.
+      - name: Install semgrep (hash-pinned)
+        env:
+          WF_REPO: ${{ job.workflow_repository }}
+          WF_SHA: ${{ job.workflow_sha }}
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/${WF_REPO}/${WF_SHA}/requirements/semgrep.txt" \
+            -o "$RUNNER_TEMP/semgrep-requirements.txt"
+          pip install --disable-pip-version-check --require-hashes \
+            -r "$RUNNER_TEMP/semgrep-requirements.txt"
       - name: Semgrep (new findings fail a PR)
         if: github.event_name == 'pull_request'
         env:

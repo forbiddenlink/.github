@@ -1,0 +1,7 @@
+# actionlint 1.7.12 predates the job.workflow_repository and job.workflow_sha
+# context properties, which GitHub documents for reusable workflows. Drop this
+# once actionlint knows them.
+paths:
+  .github/workflows/security-scan.yml:
+    ignore:
+      - 'property "workflow_(repository|sha)" is not defined'
