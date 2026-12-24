@@ -21,5 +21,5 @@ Call these from another repository with `uses: forbiddenlink/.github/.github/wor
 - `workflow-templates/`: the "Next.js CI + Security" workflow template.
 - `renovate-config.json`: alias of `github>forbiddenlink/renovate-config`, the fleet Renovate preset. Extend that repo directly.
 - `FLEET_TELEMETRY.md`: analytics event contract for products that share one PostHog project.
-- `SECURITY.md` and `PULL_REQUEST_TEMPLATE.md`: default community-health files.
+- `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`, `SECURITY.md`, `PULL_REQUEST_TEMPLATE.md` and `.github/ISSUE_TEMPLATE/`: default community-health files. A repository uses these unless it has its own.
 - `profile/README.md`: profile text. GitHub only renders it for organization accounts, and `forbiddenlink` is a user account, so it does not display; the live profile is the `forbiddenlink/forbiddenlink` repository.
