@@ -24,3 +24,24 @@ jobs:
           tar -xzf actionlint.tar.gz actionlint
       - name: Validate workflows and templates
         run: '"$RUNNER_TEMP/actionlint" -shellcheck= -pyflakes= .github/workflows/*.yml workflow-templates/*.yml'
+  semgrep-lock:
+    name: Semgrep lock installs and finds a planted bug
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install the lock the way security-scan.yml does
+        run: pip install --disable-pip-version-check --no-deps --require-hashes -r requirements/semgrep.txt
+      # Exit 1 means findings. Exit 0 means the scan missed the bug; 2 or more means it crashed.
+      - name: Scan a file with a known bug
+        run: |
+          mkdir "$RUNNER_TEMP/planted"
+          printf 'import subprocess, sys\nsubprocess.call(sys.argv[1], shell=True)\n' > "$RUNNER_TEMP/planted/bad.py"
+          code=0
+          semgrep scan --metrics=off --error --config=p/default --config=p/security-audit "$RUNNER_TEMP/planted" || code=$?
+          test "$code" -eq 1
