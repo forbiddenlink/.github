@@ -50,7 +50,9 @@ jobs:
         run: |
           curl -fsSL "https://raw.githubusercontent.com/${WF_REPO}/${WF_SHA}/requirements/semgrep.txt" \
             -o "$RUNNER_TEMP/semgrep-requirements.txt"
-          pip install --disable-pip-version-check --require-hashes \
+          # The lock lists every package, so --no-deps installs it as written. semgrep
+          # pins one exact mcp version, which otherwise blocks mcp security updates.
+          pip install --disable-pip-version-check --no-deps --require-hashes \
             -r "$RUNNER_TEMP/semgrep-requirements.txt"
       - name: Semgrep (new findings fail a PR)
         if: github.event_name == 'pull_request'
